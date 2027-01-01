@@ -7,7 +7,9 @@ const BROKER = process.env.MQTT_URL;
 const NODE = Number(process.env.NODE_ID), BASE = process.env.TOPIC || "matter/tuerschloss";
 const A = { lock: "1/257/0", batt: "2/47/12", volt: "2/47/11", warn: "2/47/14" };
 if (!BROKER || !NODE) { console.error("MQTT_URL und NODE_ID muessen in /etc/matter-mqtt.env stehen"); process.exit(1); }
+const TZ = process.env.ZEITZONE || "Europe/Berlin";
 const attr = {};
+let lastEvent = "";
 let available = false, ws, last = "", lastAvail = "", alive;
 
 const client = mqtt.connect(BROKER, { clientId: "matter-mqtt", username: process.env.MQTT_USER, password: process.env.MQTT_PASS,
@@ -36,9 +38,14 @@ function takeNode(n) {
 }
 function onEvent(d) {                                            // DoorLock.LockOperation
   if (Number(d.node_id) !== NODE || d.cluster_id !== 257 || d.event_id !== 2) return;
-  const e = d.data || {}, j = JSON.stringify({ aktion: e.lockOperationType, quelle: e.operationSource });
+  if (d.event_number != null && String(d.event_number) === lastEvent) return;   // doppelt gemeldet
+  lastEvent = String(d.event_number);
+  const ts = Number(d.timestamp), t = d.timestamp_type === 1 && ts > 1.6e12 && ts <= Date.now() + 60000 ? ts : Date.now();
+  const zeit = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(t).replace(",", "");
+  const e = d.data || {}, was = ["abgeschlossen", "aufgeschlossen", "betätigt", "betätigt", "Falle gezogen"][e.lockOperationType];
+  const j = JSON.stringify({ aktion: e.lockOperationType, quelle: e.operationSource, zeit, text: zeit + " " + (was || "betätigt") });
   if (e.lockOperationType === undefined) return console.log("unbekanntes Ereignis, Felder:", Object.keys(e).join());
-  client.publish(BASE + "/ereignis", j, { retain: true, qos: 1 }); console.log("ereignis", j);
+  client.publish(BASE + "/ereignis", j, { retain: true, qos: 1 }); console.log("ereignis", j, "Zeittyp", d.timestamp_type);
 }
 const CMD = { lock: "LockDoor", unlock: "UnboltDoor" };
 let busy = false, lastCmd = "", lastCmdAt = 0;

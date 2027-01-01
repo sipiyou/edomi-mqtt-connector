@@ -44,12 +44,20 @@
     },
     {
       "name": "Letzter Auslöser",
-      "note": "Womit zuletzt geschlossen wurde, kein Name. Kommt erst nach der nächsten Betätigung.",
+      "note": "Das U200 (Firmware 085) meldet Hand, Keypad, PIN, Fingerabdruck und App alle gleich. Nur Befehle über Matter sind erkennbar.",
       "subscribeTopic": "matter/tuerschloss/ereignis",
       "dataType": "string",
       "valueTemplate": "{{ value_json.quelle }}",
-      "valueMapIn": {"0": "App oder unbekannt", "1": "von Hand", "2": "Fernbedienung", "3": "Code", "4": "automatisch", "5": "Taste", "6": "Zeitplan", "7": "Matter", "8": "NFC", "9": "Fingerabdruck", "10": "Aliro"},
+      "valueMapIn": {"0": "am Schloss oder per App", "1": "von Hand", "2": "Fernbedienung", "3": "Code", "4": "automatisch", "5": "Taste", "6": "Zeitplan", "7": "Matter", "8": "NFC", "9": "Fingerabdruck", "10": "Aliro"},
       "sendByChange": false,
+      "direction": "subscribe"
+    },
+    {
+      "name": "Letzte Betätigung",
+      "note": "Text mit Datum und Uhrzeit, z.B. 01.01. 19:36 aufgeschlossen. Kommt erst nach der nächsten Betätigung.",
+      "subscribeTopic": "matter/tuerschloss/ereignis",
+      "dataType": "string",
+      "valueTemplate": "{{ value_json.text }}",
       "direction": "subscribe"
     },
     {

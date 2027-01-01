@@ -130,7 +130,7 @@ Dateien kopieren:
 
 - `matter-mqtt.js` nach `/opt/matter-mqtt/`
 - `matter-mqtt.service` nach `/etc/systemd/system/`
-- `matter-mqtt.env` nach `/etc/`, darin Broker-Adresse, Passwort und Node-ID eintragen
+- `matter-mqtt.env` nach `/etc/`, darin Broker-Adresse, Passwort und Node-ID eintragen (optional `ZEITZONE`, Standard `Europe/Berlin`)
 
 ```
 chown root:root /etc/matter-mqtt.env && chmod 600 /etc/matter-mqtt.env
@@ -144,7 +144,7 @@ Im Protokoll sollten „MQTT verbunden“, „erreichbar 1“ und eine Zeile mit
 |---|---|
 | `matter/tuerschloss/status` | JSON: zustand, verriegelt, akku, spannung, akku_warnung |
 | `matter/tuerschloss/erreichbar` | 1 oder 0 |
-| `matter/tuerschloss/ereignis` | JSON: aktion, quelle (womit geschlossen wurde, kein Name) |
+| `matter/tuerschloss/ereignis` | JSON: aktion, quelle, zeit, text (z. B. „01.01. 19:36 aufgeschlossen“) |
 | `matter/tuerschloss/set` | Befehl: `lock` oder `unlock` |
 | `matter/tuerschloss/quittung` | 0 nach jedem Befehl, setzt das Befehls-KO zurück |
 
@@ -152,7 +152,7 @@ Im Protokoll sollten „MQTT verbunden“, „erreichbar 1“ und eine Zeile mit
 
 ## 7. Edomi einrichten
 
-1. Interne KOs anlegen: verriegelt, Zustand, erreichbar, Akku, Akku-Warnung, letzter Auslöser (Text), Befehl.
+1. Interne KOs anlegen: verriegelt, Zustand, erreichbar, Akku, Akku-Warnung, letzter Auslöser (Text), letzte Betätigung (Text), Befehl.
 2. In der Admin-Seite des MQTT-LBS `AqaraU200_Matter.json` importieren und die KOs zuordnen. Beim „Schließbefehl“ dasselbe KO bei **RD und WR** eintragen.
 3. Projekt aktivieren.
 
@@ -168,7 +168,8 @@ Im Protokoll sollten „MQTT verbunden“, „erreichbar 1“ und eine Zeile mit
 
 ## Gut zu wissen
 
-- **Das Schloss weiß nicht, ob die Tür zu ist.** „Verriegelt“ heißt nur, dass der Riegel draußen ist. Dafür braucht es einen Türkontakt. Am besten das Abschließen in der Visu sperren, solange die Tür offen ist.
+- **Wer oder womit geöffnet wurde, meldet das Schloss nicht.** Im Test mit Firmware 3.0.0_0085 kamen Hand, Keypad, PIN und Fingerabdruck alle mit „Quelle unbekannt“ und ohne Benutzer an. Nur Befehle über Matter (also aus Edomi) sind erkennbar.
+- **Das Schloss weiß nicht, ob die Tür zu ist.** „Verriegelt“ heißt nur, dass der Riegel draußen ist. Dafür braucht es einen Kontakt an der Tür. Sitzt ein Reedkontakt im Schließblech, gilt: Schloss meldet „verriegelt“, der Kontakt aber nicht = Tür ist offen. Beide melden einige Sekunden versetzt, eine Warnung also erst nach etwa 5 Sekunden anzeigen.
 - **`/var/lib/matter/data` sichern.** Ohne diese Daten muss das Schloss neu angelernt werden.
 - **Aussetzer:** Dann ist meist der Funk zu schwach. Ein Thread-Gerät mit Netzstecker zwischen Border-Router und Schloss kann helfen.
 - **Apple Home Key** ist ein eigenes Thema und braucht einen HomePod oder ein Apple TV.
