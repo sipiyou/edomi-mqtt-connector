@@ -8,8 +8,6 @@ U200 --Thread--> Border-Router --IPv6--> Matter-Server --> Brücke --MQTT--> Mos
 
 Der „Matter-Broker“ besteht aus zwei Teilen: dem **Matter-Server** (koppelt das Schloss und spricht mit ihm) und dem **MQTT-Broker** Mosquitto (gibt die Werte an Edomi weiter). Dazwischen übersetzt ein kleines Skript, die **Brücke** `matter-mqtt`.
 
-**Download:** Anleitung und alle Dateien zusammen als [ZIP](https://github.com/sipiyou/edomi-mqtt-connector/raw/main/aqara-u200/aqara-u200-edomi.zip).
-
 **Getestet mit:** U200 mit Firmware 3.0.0_0085, SLZB-MR4U (Core 3.4.8), matter-server 1.6.2, Node.js 24, Debian 13 im Proxmox-Container, Mosquitto 1.6.15. Andere Kombinationen sind nicht erprobt.
 
 ## Was du brauchst
