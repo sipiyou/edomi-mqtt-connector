@@ -166,10 +166,44 @@ Im Protokoll sollten „MQTT verbunden“, „erreichbar 1“ und eine Zeile mit
 
 **Erster Test:** bei offener Tür auf- und abschließen, den Schlüssel in der Tasche.
 
+## 8. Optional: Apple Home Key (Öffnen mit dem iPhone)
+
+Das Schloss kann zusätzlich in Apple Home eingebunden werden, Edomi bleibt dabei gekoppelt. Danach öffnet das iPhone die Tür am Tastenfeld mit der Karte „Zuhause“ aus der Wallet. Bei uns ging das mit iOS 27 und dem SLZB-MR4U als Border-Router **ohne HomePod und ohne Apple TV**. Andere Quellen nennen eine Apple-Zentrale als Voraussetzung, eine Garantie ist das also nicht.
+
+**Vorher wissen:**
+
+- Die Karte und die Home-App schließen die Haustür auf, **auch bei scharfer Alarmanlage** und an der PIN in der Visu vorbei. Mit Expressmodus genügt das Dranhalten, ohne Face ID. Zum Testen die Alarmanlage unscharf schalten.
+- Das Schloss hat 5 Plätze. Edomi belegt einen, **jedes Apple-Zuhause belegt zwei**.
+
+**Koppeln:**
+
+1. `kopplungsfenster.js` nach `/opt/matter-mqtt/` kopieren und auf dem Matter-Server ausführen (`5` durch deine Node-ID ersetzen). Ohne `oeffnen` zeigt das Skript nur die belegten Plätze.
+
+```
+/opt/node/bin/node /opt/matter-mqtt/kopplungsfenster.js 5 oeffnen
+```
+
+2. Am iPhone (im selben WLAN, Bluetooth an, nah am Schloss) in der Home-App **+ → Gerät hinzufügen → Weitere Optionen** wählen und den angezeigten Code eingeben. Er gilt 15 Minuten. Nicht den Code von der Verpackung nehmen.
+3. Den Home-Schlüssel einrichten und in der Wallet nach der Karte „Zuhause“ schauen.
+4. Bei offener Tür testen: iPhone-Oberkante ans **Tastenfeld** halten, nicht ans Schloss. Reagiert nichts, das Tastenfeld vorher durch Berühren aufwecken.
+
+Bleibt die Home-App bei „Bitte warten“ stehen: abbrechen, App ganz schließen und mit demselben Code erneut versuchen, solange er gilt.
+
+**Mehrere iPhones:**
+
+| Weg | Ergebnis |
+|---|---|
+| Personen ins Zuhause einladen | Braucht laut [Apple](https://support.apple.com/102386) eine Steuerzentrale (HomePod, Apple TV). Ohne sie bot die Home-App bei uns nur „Gast“ mit Zahlencode an, und das endete mit einem Fehler. |
+| Zweites iPhone mit eigenem Zuhause und neuem Code | Das Koppeln hat bei uns ohne Zentrale geklappt. Danach sind alle 5 Plätze belegt. Ob beide Karten nebeneinander öffnen, ist noch nicht getestet. |
+
+Ab drei iPhones bleibt also nur die Einladung mit Steuerzentrale. Diesen Weg haben wir nicht erprobt.
+
+**Matter nicht am Tastenfeld zurücksetzen** (Menüpunkt 4), auch wenn das bei Home-Key-Problemen oft empfohlen wird: Das löscht auch die Kopplung mit Edomi.
+
 ## Gut zu wissen
 
 - **Wer oder womit geöffnet wurde, meldet das Schloss nicht.** Im Test mit Firmware 3.0.0_0085 kamen Hand, Keypad, PIN und Fingerabdruck alle mit „Quelle unbekannt“ und ohne Benutzer an. Nur Befehle über Matter (also aus Edomi) sind erkennbar.
 - **Das Schloss weiß nicht, ob die Tür zu ist.** „Verriegelt“ heißt nur, dass der Riegel draußen ist. Dafür braucht es einen Kontakt an der Tür. Sitzt ein Reedkontakt im Schließblech, gilt: Schloss meldet „verriegelt“, der Kontakt aber nicht = Tür ist offen. Beide melden einige Sekunden versetzt, eine Warnung also erst nach etwa 5 Sekunden anzeigen.
 - **`/var/lib/matter/data` sichern.** Ohne diese Daten muss das Schloss neu angelernt werden.
 - **Aussetzer:** Dann ist meist der Funk zu schwach. Ein Thread-Gerät mit Netzstecker zwischen Border-Router und Schloss kann helfen.
-- **Apple Home Key** ist ein eigenes Thema und braucht einen HomePod oder ein Apple TV.
+- **Apple Home Key** funktioniert zusätzlich, siehe Schritt 8.
