@@ -188,8 +188,9 @@ class MqttClient
     public function disconnect(): void
     {
         if ($this->socket !== null) {
-            @$this->writePacket(0xE0, '');
-            fclose($this->socket);
+            // Bei toter Verbindung wirft writePacket — darf den Reconnect nicht verhindern
+            try { $this->writePacket(0xE0, ''); } catch (\Throwable $e) {}
+            @fclose($this->socket);
             $this->socket = null;
         }
         $this->restoreErrorHandler();

@@ -1,7 +1,7 @@
 {
   "$schema": "schema.json",
   "device": "Aqara U200 Türschloss",
-  "note": "Über Matter/Thread ohne Aqara-Gateway. Brücke matter-mqtt im Container 192.168.1.104. Befehle brauchen den Broker-Login (E4/E5 am LBS).",
+  "note": "Über Matter/Thread ohne Aqara-Gateway. Braucht die Brücke matter-mqtt. Befehle brauchen den Broker-Login (E4/E5 am LBS).",
   "channels": [
     {
       "name": "Verriegelt",

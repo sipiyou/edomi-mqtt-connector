@@ -1,0 +1,17 @@
+[Unit]
+Description=Matter -> MQTT (Aqara U200)
+Wants=network-online.target
+After=network-online.target matter-server.service
+
+[Service]
+User=matter
+Group=matter
+WorkingDirectory=/opt/matter-mqtt
+EnvironmentFile=/etc/matter-mqtt.env
+ExecStart=/opt/node/bin/node /opt/matter-mqtt/matter-mqtt.js
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

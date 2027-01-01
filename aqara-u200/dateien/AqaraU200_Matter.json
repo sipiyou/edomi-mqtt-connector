@@ -1,0 +1,66 @@
+{
+  "$schema": "schema.json",
+  "device": "Aqara U200 Türschloss",
+  "note": "Über Matter/Thread ohne Aqara-Gateway. Braucht die Brücke matter-mqtt. Befehle brauchen den Broker-Login (E4/E5 am LBS).",
+  "channels": [
+    {
+      "name": "Verriegelt",
+      "note": "1=abgeschlossen, 0=nicht abgeschlossen. Sagt nichts darüber, ob die Tür zu ist.",
+      "subscribeTopic": "matter/tuerschloss/status",
+      "dataType": "int",
+      "valueTemplate": "{{ value_json.verriegelt }}",
+      "direction": "subscribe"
+    },
+    {
+      "name": "Zustand",
+      "note": "0=nicht ganz verriegelt, 1=verriegelt, 2=aufgeschlossen, 3=Falle gezogen",
+      "subscribeTopic": "matter/tuerschloss/status",
+      "dataType": "int",
+      "valueTemplate": "{{ value_json.zustand }}",
+      "direction": "subscribe"
+    },
+    {
+      "name": "Erreichbar",
+      "note": "1=Schloss antwortet, 0=Schloss oder Brücke nicht erreichbar. Bei 0 sind die anderen Werte der letzte bekannte Stand.",
+      "subscribeTopic": "matter/tuerschloss/erreichbar",
+      "dataType": "int",
+      "direction": "subscribe"
+    },
+    {
+      "name": "Akku",
+      "subscribeTopic": "matter/tuerschloss/status",
+      "dataType": "int",
+      "valueTemplate": "{{ value_json.akku }}",
+      "unit": "%",
+      "direction": "subscribe"
+    },
+    {
+      "name": "Akku-Warnung",
+      "note": "0=ok, 1=niedrig, 2=kritisch",
+      "subscribeTopic": "matter/tuerschloss/status",
+      "dataType": "int",
+      "valueTemplate": "{{ value_json.akku_warnung }}",
+      "direction": "subscribe"
+    },
+    {
+      "name": "Letzter Auslöser",
+      "note": "Womit zuletzt geschlossen wurde, kein Name. Kommt erst nach der nächsten Betätigung.",
+      "subscribeTopic": "matter/tuerschloss/ereignis",
+      "dataType": "string",
+      "valueTemplate": "{{ value_json.quelle }}",
+      "valueMapIn": {"0": "App oder unbekannt", "1": "von Hand", "2": "Fernbedienung", "3": "Code", "4": "automatisch", "5": "Taste", "6": "Zeitplan", "7": "Matter", "8": "NFC", "9": "Fingerabdruck", "10": "Aliro"},
+      "sendByChange": false,
+      "direction": "subscribe"
+    },
+    {
+      "name": "Schließbefehl",
+      "note": "KO: 1=abschließen, 2=aufschließen. Springt danach von selbst auf 0. Dasselbe KO bei RD und WR eintragen. KO nicht remanent und nie für den Fernzugriff freigeben!",
+      "subscribeTopic": "matter/tuerschloss/quittung",
+      "publishTopic": "matter/tuerschloss/set",
+      "dataType": "int",
+      "valueMapOut": {"0": "none", "1": "lock", "2": "unlock"},
+      "sendByChange": false,
+      "direction": "both"
+    }
+  ]
+}

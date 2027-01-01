@@ -1,5 +1,5 @@
 ###[DEF]###
-[name           = MQTT Connector v1.10 ]
+[name           = MQTT Connector v1.11 ]
 
 [e#1 trigger    = (Re)Start/Stopp ]
 [e#2 important  = Broker-Host (leer oder localhost = lokal)#init=localhost ]
@@ -85,6 +85,7 @@ v1.10  30.06.2026 HSV-Mapper für Farblampen (ein HSV-Regler in der Visu): hsv_t
                   Per-Channel sendByChange abschaltbar: JSON-Feld "sendByChange":false (Default true) wird beim Import als Marker @nosbc im note kodiert; LBS reicht bei diesen Channels JEDE empfangene Nachricht ans KO durch (z.B. IR-Fernbedienung, die mehrfach denselben Wert sendet). Keine DB-Schema-Änderung.
 		  Echo-Suppression für gemeinsames KO (koIDsub==koIDpub, z.B. ein HSV-Regler für Status+Steuerung): ein aus einem empfangenen Status geschriebener KO-Wert wird genau einmal NICHT zurückpubliziert -> kein Talk-back/Loop bei Fremdänderungen der Lampe. Greift nur bei gemeinsamem KO; getrennte KOs unverändert.
 		  Admin: Spalte "Letzter Wert" entfernt — der LBS schreibt lastValue/lastSeen seit v1.03 nicht mehr (Performance), die Spalte war dauerhaft leer. Spalten lastValue/lastSeen auch aus dem CREATE TABLE entfernt (betrifft nur Neu-Installs; Alt-Installs behalten sie harmlos, da keine Query sie beim Namen referenziert).
+v1.11  01.01.2027 Bugfix: Bei abgebrochener Broker-Verbindung (z.B. Broker-Neustart) beendete sich der LBS statt neu zu verbinden und ließ sich danach auch über E1 nicht mehr starten
 */
 
 function LB_LBSID_debug($debugLevel, $thisTxtDbgLevel, $str) {

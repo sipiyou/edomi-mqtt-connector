@@ -1,0 +1,16 @@
+# Zeilen VOR dem ersten "user" gelten fuer Geraete ohne Login.
+# Hier alle Topic-Gruppen eintragen, die deine anderen Geraete brauchen, sonst sind sie ausgesperrt:
+topic readwrite zigbee2mqtt/#
+topic read matter/tuerschloss/status
+topic read matter/tuerschloss/erreichbar
+topic read matter/tuerschloss/ereignis
+
+user edomi
+topic readwrite #
+
+user matter
+topic write matter/tuerschloss/status
+topic write matter/tuerschloss/erreichbar
+topic write matter/tuerschloss/ereignis
+topic write matter/tuerschloss/quittung
+topic read matter/tuerschloss/set
